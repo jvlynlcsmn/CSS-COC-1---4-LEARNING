@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>COC 1–4 Interactive Learning • CSS NC II</title>
+  <style>
+    :root{
+      --bg:#f4f6f8;--card:#ffffff;--text:#2c3e50;--muted:#6b7b8c;--ring:#e7ebef;
+      --coc1:#3b82f6; /* blue */
+      --coc2:#f59e0b; /* amber */
+      --coc3:#10b981; /* emerald */
+      --coc4:#ef4444; /* red */
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif;}
+
+    header{
+      position:sticky;top:0;z-index:10;
+      background:linear-gradient(135deg,#2c3e50,#34495e);
+      color:#fff;padding:18px 16px;box-shadow:0 10px 30px rgba(0,0,0,.15);
+    }
+    header h1{margin:0 0 10px 0;font-size:clamp(18px,3.5vw,28px);font-weight:700}
+    nav{display:flex;flex-wrap:wrap;gap:8px}
+    nav button{border:0;padding:10px 14px;border-radius:999px;background:#3498db;color:#fff;cursor:pointer;font-weight:600}
+    nav button:hover{filter:brightness(.95)}
+
+    main{padding:20px;max-width:980px;margin:0 auto}
+
+    .card{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:0 8px 24px rgba(0,0,0,.08);animation:fadeIn .4s ease both}
+    .muted{color:var(--muted)}
+
+    .hidden{display:none}
+
+    .section-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .pill{padding:6px 10px;border-radius:999px;font-size:12px;color:#fff;font-weight:700}
+    .pill.c1{background:var(--coc1)}
+    .pill.c2{background:var(--coc2)}
+    .pill.c3{background:var(--coc3)}
+    .pill.c4{background:var(--coc4)}
+
+    /* Progress */
+    .progress-wrap{margin:12px 0}
+    .progress-outer{height:28px;background:#e5e7eb;border-radius:999px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.08)}
+    .progress-bar{height:100%;width:0%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#fff;transition:width .45s ease}
+    .progress-bar.c1{background:linear-gradient(90deg,var(--coc1),#60a5fa)}
+    .progress-bar.c2{background:linear-gradient(90deg,var(--coc2),#fbbf24)}
+    .progress-bar.c3{background:linear-gradient(90deg,var(--coc3),#34d399)}
+    .progress-bar.c4{background:linear-gradient(90deg,var(--coc4),#f87171)}
+
+    /* Step items */
+    .steps{display:grid;gap:10px}
+    .step{border:1px solid var(--ring);border-radius:12px;overflow:hidden;background:#fff}
+    .step summary{list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer;padding:14px 16px;font-weight:700}
+    .step summary::-webkit-details-marker{display:none}
+    .step .num{width:28px;height:28px;display:grid;place-items:center;border-radius:8px;color:#fff;font-weight:800;font-size:13px}
+    .step .chev{margin-left:auto;transition:transform .25s ease}
+    details[open] .chev{transform:rotate(90deg)}
+    .step .content{padding:0 16px 14px 16px;color:#1f2937;line-height:1.55}
+    .step.enter .content{animation:slideDown .35s ease}
+
+    .tools{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+    .btn{border:0;border-radius:10px;padding:10px 12px;background:#111827;color:#fff;font-weight:700;cursor:pointer}
+    .btn.secondary{background:#6b7280}
+
+    .grid{display:grid;gap:16px}
+    @media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+
+    @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes slideDown{from{opacity:0;max-height:0}to{opacity:1;max-height:500px}}
+
+    /* Color accents per COC */
+    .coc1 .num{background:var(--coc1)}
+    .coc2 .num{background:var(--coc2)}
+    .coc3 .num{background:var(--coc3)}
+    .coc4 .num{background:var(--coc4)}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>COC 1–4 Interactive Learning • Computer Systems Servicing (CSS NC II)</h1>
+    <nav>
+      <button data-target="home">Home</button>
+      <button data-target="coc1">COC 1</button>
+      <button data-target="coc2">COC 2</button>
+      <button data-target="coc3">COC 3</button>
+      <button data-target="coc4">COC 4</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="card">
+      <h2 style="margin-top:0">Welcome 👋</h2>
+      <p class="muted">This module guides you through step‑by‑step procedures aligned with the four Certificates of Competency (COCs) under CSS NC II. Click a COC above to begin.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="section-title"><span class="pill c1">COC 1</span><strong>Install & Configure Computer Systems</strong></div>
+          <p class="muted">PC assembly, OS installation, drivers, and initial configuration.</p>
+        </div>
+        <div class="card">
+          <div class="section-title"><span class="pill c2">COC 2</span><strong>Set Up Computer Networks</strong></div>
+          <p class="muted">Cabling, IP addressing, switching & basic routing, testing.</p>
+        </div>
+        <div class="card">
+          <div class="section-title"><span class="pill c3">COC 3</span><strong>Set Up Computer Servers</strong></div>
+          <p class="muted">Server OS, roles/services, shares, users & policies.</p>
+        </div>
+        <div class="card">
+          <div class="section-title"><span class="pill c4">COC 4</span><strong>Maintain & Repair Systems/Networks</strong></div>
+          <p class="muted">Diagnosis, replacement, updates, backups, documentation.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COC 1 -->
+    <section id="coc1" class="card hidden coc1">
+      <div class="section-title"><span class="pill c1">COC 1</span><h2 style="margin:0">Install & Configure Computer Systems</h2></div>
+      <div class="progress-wrap"><div class="progress-outer"><div class="progress-bar c1" id="bar-coc1">Progress: 0 / 10 Steps Completed</div></div></div>
+      <div class="tools">
+        <button class="btn" data-expand="coc1">Expand all</button>
+        <button class="btn secondary" data-collapse="coc1">Collapse all</button>
+      </div>
+      <div class="steps">
+        
+        <details class="step"><summary><span class="num">1</span>Plan & Verify Requirements <span class="chev">▶</span></summary><div class="content">Identify client needs, check compatibility (CPU, RAM, motherboard, PSU, storage), and prepare tools/ESD protection.</div></details>
+        <details class="step"><summary><span class="num">2</span>ESD & Safety Procedures <span class="chev">▶</span></summary><div class="content">Wear wrist strap, work on non‑conductive surface, and power down/unplug before handling components.</div></details>
+        <details class="step"><summary><span class="num">3</span>Assemble Hardware <span class="chev">▶</span></summary><div class="content">Install CPU, cooler, RAM, storage; mount motherboard; connect PSU cables; seat GPU and peripherals as required.</div></details>
+        <details class="step"><summary><span class="num">4</span>Cable Management & Checks <span class="chev">▶</span></summary><div class="content">Verify front‑panel headers, SATA/NVMe, fans; ensure no loose screws; tidy cables for airflow.</div></details>
+        <details class="step"><summary><span class="num">5</span>POST & Firmware (UEFI/BIOS) <span class="chev">▶</span></summary><div class="content">Power on, enter UEFI, detect devices, set boot order, enable XMP/DOCP if applicable, save and exit.</div></details>
+        <details class="step"><summary><span class="num">6</span>Install Operating System <span class="chev">▶</span></summary><div class="content">Boot from installer USB/DVD, partition drives, install OS (e.g., Windows/Linux), create user and locale settings.</div></details>
+        <details class="step"><summary><span class="num">7</span>Drivers & Updates <span class="chev">▶</span></summary><div class="content">Install chipset, graphics, network, and peripheral drivers; run OS updates until fully patched.</div></details>
+        <details class="step"><summary><span class="num">8</span>System Configuration <span class="chev">▶</span></summary><div class="content">Configure device manager, power options, time/date, hostname, restore points; install basic apps/utilities.</div></details>
+        <details class="step"><summary><span class="num">9</span>Testing & Benchmark <span class="chev">▶</span></summary><div class="content">Run diagnostics (memory/storage), check thermals, stress test briefly, verify stability and functionality.</div></details>
+        <details class="step"><summary><span class="num">10</span>Documentation & Handover <span class="chev">▶</span></summary><div class="content">Record specs, serials, passwords (securely), installed software, and provide basic user instructions.</div></details>
+      </div>
+    </section>
+
+    <!-- COC 2 -->
+    <section id="coc2" class="card hidden coc2">
+      <div class="section-title"><span class="pill c2">COC 2</span><h2 style="margin:0">Set Up Computer Networks</h2></div>
+      <div class="progress-wrap"><div class="progress-outer"><div class="progress-bar c2" id="bar-coc2">Progress: 0 / 10 Steps Completed</div></div></div>
+      <div class="tools">
+        <button class="btn" data-expand="coc2">Expand all</button>
+        <button class="btn secondary" data-collapse="coc2">Collapse all</button>
+      </div>
+      <div class="steps">
+        <details class="step"><summary><span class="num">1</span>Plan Topology & Requirements <span class="chev">▶</span></summary><div class="content">Select topology (star/bus), estimate ports, choose switch/router/AP, and define addressing scheme.</div></details>
+        <details class="step"><summary><span class="num">2</span>Cable Prep & Tools <span class="chev">▶</span></summary><div class="content">Prepare UTP cables, crimping tool, testers, RJ‑45 connectors; observe TIA/EIA color codes (T568A/B).</div></details>
+        <details class="step"><summary><span class="num">3</span>Terminate Cables <span class="chev">▶</span></summary><div class="content">Crimp straight‑through or crossover as needed; label both ends; test continuity with cable tester.</div></details>
+        <details class="step"><summary><span class="num">4</span>Install Network Hardware <span class="chev">▶</span></summary><div class="content">Mount switches, routers, patch panels; ensure power and ventilation; secure with cable management.</div></details>
+        <details class="step"><summary><span class="num">5</span>IP Addressing <span class="chev">▶</span></summary><div class="content">Assign static IPs or configure DHCP; document network ranges, gateway, DNS, and reservations.</div></details>
+        <details class="step"><summary><span class="num">6</span>Switch & Router Basics <span class="chev">▶</span></summary><div class="content">Set admin password, management IP, VLANs (if needed), and basic routing/NAT on the gateway.</div></details>
+        <details class="step"><summary><span class="num">7</span>Wireless Setup <span class="chev">▶</span></summary><div class="content">Configure SSID, security (WPA2/WPA3), channel/band, and coverage; place APs to minimize interference.</div></details>
+        <details class="step"><summary><span class="num">8</span>Client Configuration <span class="chev">▶</span></summary><div class="content">Set IP (static/DHCP), join Wi‑Fi or plug to switch, verify gateway/DNS and network profile.</div></details>
+        <details class="step"><summary><span class="num">9</span>Testing & Troubleshooting <span class="chev">▶</span></summary><div class="content">Ping gateway/hosts, check link LEDs, use ipconfig/ifconfig, traceroute; fix cabling or config issues.</div></details>
+        <details class="step"><summary><span class="num">10</span>Documentation & Handover <span class="chev">▶</span></summary><div class="content">Capture topology diagram, IP list, device creds (securely), and change log; brief end users.</div></details>
+      </div>
+    </section>
+
+    <!-- COC 3 -->
+    <section id="coc3" class="card hidden coc3">
+      <div class="section-title"><span class="pill c3">COC 3</span><h2 style="margin:0">Set Up Computer Servers</h2></div>
+      <div class="progress-wrap"><div class="progress-outer"><div class="progress-bar c3" id="bar-coc3">Progress: 0 / 10 Steps Completed</div></div></div>
+      <div class="tools">
+        <button class="btn" data-expand="coc3">Expand all</button>
+        <button class="btn secondary" data-collapse="coc3">Collapse all</button>
+      </div>
+      <div class="steps">
+        <details class="step"><summary><span class="num">1</span>Plan Roles & Capacity <span class="chev">▶</span></summary><div class="content">Define server roles (AD/DNS/DHCP/File), storage/RAM/CPU needs, redundancy and backups.</div></details>
+        <details class="step"><summary><span class="num">2</span>Install Server OS <span class="chev">▶</span></summary><div class="content">Deploy Windows Server or Linux; partition disks; set hostname/timezone; apply updates.</div></details>
+        <details class="step"><summary><span class="num">3</span>Network & Security Baseline <span class="chev">▶</span></summary><div class="content">Assign static IP, gateway/DNS; configure firewall, remote access policy, and admin account hygiene.</div></details>
+        <details class="step"><summary><span class="num">4</span>Directory Services / Domain <span class="chev">▶</span></summary><div class="content">Install AD DS or LDAP, promote to domain controller if applicable, and verify replication/DNS.</div></details>
+        <details class="step"><summary><span class="num">5</span>Core Services <span class="chev">▶</span></summary><div class="content">Configure DNS zones/records, DHCP scopes/reservations, and time service; document settings.</div></details>
+        <details class="step"><summary><span class="num">6</span>File/Print Services <span class="chev">▶</span></summary><div class="content">Create shares, set NTFS/permission models; deploy printers; test from a client machine.</div></details>
+        <details class="step"><summary><span class="num">7</span>Users, Groups, Policies <span class="chev">▶</span></summary><div class="content">Create OU structure, users/groups; apply Group Policy or equivalent; enforce password policy.</div></details>
+        <details class="step"><summary><span class="num">8</span>Backup & Recovery <span class="chev">▶</span></summary><div class="content">Set scheduled backups, retention, test restore; document recovery media and procedures.</div></details>
+        <details class="step"><summary><span class="num">9</span>Monitoring & Logs <span class="chev">▶</span></summary><div class="content">Enable alerts, review Event Viewer/syslog; baseline CPU/RAM/disk/network usage.</div></details>
+        <details class="step"><summary><span class="num">10</span>Validation & Handover <span class="chev">▶</span></summary><div class="content">Run checklists, test client joins, verify shares/printing; finalize documentation and turnover.</div></details>
+      </div>
+    </section>
+
+    <!-- COC 4 -->
+    <section id="coc4" class="card hidden coc4">
+      <div class="section-title"><span class="pill c4">COC 4</span><h2 style="margin:0">Maintain & Repair Systems / Networks</h2></div>
+      <div class="progress-wrap"><div class="progress-outer"><div class="progress-bar c4" id="bar-coc4">Progress: 0 / 10 Steps Completed</div></div></div>
+      <div class="tools">
+        <button class="btn" data-expand="coc4">Expand all</button>
+        <button class="btn secondary" data-collapse="coc4">Collapse all</button>
+      </div>
+      <div class="steps">
+        <details class="step"><summary><span class="num">1</span>Intake & Ticketing <span class="chev">▶</span></summary><div class="content">Log issue, collect symptoms/history, assign priority and category.</div></details>
+        <details class="step"><summary><span class="num">2</span>Safety & ESD <span class="chev">▶</span></summary><div class="content">Disconnect power, use wrist strap, and follow LOTO where applicable.</div></details>
+        <details class="step"><summary><span class="num">3</span>Initial Diagnostics <span class="chev">▶</span></summary><div class="content">Visual checks, beep/error codes, POST indicators; run built‑in diagnostics.</div></details>
+        <details class="step"><summary><span class="num">4</span>Hardware Isolation <span class="chev">▶</span></summary><div class="content">Swap/ reseat RAM, storage, GPU; test PSU/voltages; use spare known‑good parts.</div></details>
+        <details class="step"><summary><span class="num">5</span>Software Troubleshooting <span class="chev">▶</span></summary><div class="content">Check device manager, drivers, services; malware scans; OS logs and safe mode tests.</div></details>
+        <details class="step"><summary><span class="num">6</span>Network Troubleshooting <span class="chev">▶</span></summary><div class="content">Verify link, IP/DNS, ping/traceroute; examine switch/router logs; reconfigure as needed.</div></details>
+        <details class="step"><summary><span class="num">7</span>Repair/Replace & Reassemble <span class="chev">▶</span></summary><div class="content">Replace faulty components; reassemble carefully; update firmware if required.</div></details>
+        <details class="step"><summary><span class="num">8</span>Validation & Burn‑in <span class="chev">▶</span></summary><div class="content">Run stress/health tests; confirm user acceptance criteria are met.</div></details>
+        <details class="step"><summary><span class="num">9</span>Maintenance Tasks <span class="chev">▶</span></summary><div class="content">Apply OS/app updates, cleanup, backups; schedule preventive maintenance.</div></details>
+        <details class="step"><summary><span class="num">10</span>Close Ticket & Docs <span class="chev">▶</span></summary><div class="content">Record root cause and fix, time spent, parts used; provide after‑care instructions.</div></details>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Nav
+    document.querySelectorAll('nav button').forEach(btn=>{
+      btn.addEventListener('click',()=>showSection(btn.dataset.target));
+    });
+    function showSection(id){
+      document.querySelectorAll('main > section').forEach(s=>s.classList.add('hidden'));
+      const el = document.getElementById(id);
+      if(el){el.classList.remove('hidden');}
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    // Progress logic per section
+    const sections = ['coc1','coc2','coc3','coc4'];
+    sections.forEach(secId=>{
+      const sec = document.getElementById(secId);
+      const bar = document.getElementById('bar-'+secId);
+      const steps = sec.querySelectorAll('details.step');
+
+      function update(){
+        const total = steps.length;
+        const open = Array.from(steps).filter(d=>d.open).length;
+        const pct = Math.round((open/total)*100);
+        bar.style.width = pct + '%';
+        bar.textContent = `Progress: ${open} / ${total} Steps Completed`;
+      }
+
+      // Toggle animation & progress
+      steps.forEach(d=>{
+        d.addEventListener('toggle',()=>{
+          if(d.open){d.classList.add('enter');}
+          update();
+        });
+      });
+
+      // Expand/Collapse all
+      const exp = document.querySelector(`[data-expand="${secId}"]`);
+      const col = document.querySelector(`[data-collapse="${secId}"]`);
+      exp?.addEventListener('click',()=>{steps.forEach(d=>d.open=true);update();});
+      col?.addEventListener('click',()=>{steps.forEach(d=>d.open=false);update();});
+
+      update();
+    });
+  </script>
+</body>
+</html>
